@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Thakur Ji Collection | Premium Wedding Wholesale - High Look Edition</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@200;300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #faf9f6; color: #1a1a1a; overflow-x: hidden; }
+        
+        :root {
+            --pure-white: #ffffff;
+            --gold: #d4af37;
+            --light-gold: #f5e7a3;
+            --cream: #faf9f6;
+            --deep-gold: #b88d1a;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f0ede8; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* Premium Glass Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+
+        /* High-End Card Styling */
+        .luxury-card {
+            background: var(--pure-white);
+            border-radius: 2rem;
+            border: 1px solid rgba(212,175,55,0.15);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .luxury-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(212,175,55,0.15);
+            border-color: var(--gold);
+        }
+
+        /* Image Label/Badge */
+        .premium-badge {
+            background: linear-gradient(135deg, #d4af37, #f5e7a3);
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Golden Button */
+        .btn-gold-action {
+            background: linear-gradient(135deg, #d4af37, #f5e7a3, #b88d1a);
+            color: #1a1a1a;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(212,175,55,0.2);
+        }
+        .btn-gold-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(212,175,55,0.4);
+        }
+
+        /* Section Headings */
+        .heading-gold {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to right, #d4af37, #b88d1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        /* Unique Thakur Ji Collection Style - Fixed: Shree large, Thakur Ji normal */
+        .brand-container {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .shree-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4af37, #f5e7a3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Playfair Display', serif;
+        }
+        .thakur-normal {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .thakur-normal span {
+            color: #d4af37;
+        }
+        
+        @media (max-width: 768px) {
+            .shree-large { font-size: 1.8rem; }
+            .thakur-normal { font-size: 0.9rem; }
+        }
+        
+        /* Floating WhatsApp + Call Icons - Bottom Fixed */
+        .floating-contact {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .floating-contact .contact-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .floating-contact .contact-icon:hover {
+            transform: scale(1.1);
+        }
+        .floating-contact .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        .floating-contact .call-icon {
+            background: linear-gradient(135deg, #D4AF37, #b88d1a);
+        }
+        @keyframes ring {
+            0% { transform: rotate(0); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(-15deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0); }
+        }
+        .floating-contact .call-icon:hover i {
+            animation: ring 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Floating WhatsApp & Call Icons -->
+    <div class="floating-contact">
+        <a href="https://wa.me/919876543210" target="_blank" class="contact-icon whatsapp-icon">
+            <i class="fab fa-whatsapp text-white text-2xl"></i>
+        </a>
+        <a href="tel:+919876543210" class="contact-icon call-icon">
+            <i class="fas fa-phone-alt text-white text-xl"></i>
+        </a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-[1000] glass-nav px-8 py-4 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Restructured: Shree Large, Thakur Ji Normal -->
+                <div class="brand-container">
+                    <span class="shree-large">श्री</span>
+                    <span class="thakur-normal">THAKUR JI <span>COLLECTION</span></span>
+                </div>
+            </div>
+            <div class="hidden lg:flex gap-10 text-[11px] font-bold tracking-[3px] uppercase">
+                <a href="#home" class="hover:text-gold transition">Home</a>
+                <a href="#trending" class="hover:text-gold transition">Trending</a>
+                <a href="#collections" class="hover:text-gold transition">Collections</a>
+                <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+                <a href="#partnership" class="hover:text-gold transition">Partnership</a>
+            </div>
+            <a href="https://wa.me/919876543210" class="btn-gold-action px-8 py-3 rounded-full text-[13px] uppercase tracking-widest">Whatsapp</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen relative flex items-center pt-20 overflow-hidden bg-white">
+        <div class="absolute right-0 top-0 w-1/2 h-full hidden lg:block">
+            <img src="https://wallpaperaccess.com/full/10937860.jpg" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 relative z-10 w-full">
+            <div class="lg:w-1/2" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30">
+                    <i class="fas fa-gem text-gold text-xs"></i>
+                    <span class="text-gold text-[10px] tracking-[4px] font-bold uppercase">India's Luxury Wholesale Hub Since 1985</span>
+                </div>
+                <h1 class="font-['Playfair_Display'] text-6xl md:text-8xl font-bold leading-none mb-8">Thakur Ji <br> <span class="heading-gold italic">Craftsmanship</span></h1>
+                <p class="text-gray-500 text-lg font-light leading-relaxed mb-10 max-w-md">
+                    Direct access to premium wedding collections. We provide factory pricing to global boutiques, ensuring unmatched quality and high profitability.
+                </p>
+                <div class="flex gap-6">
+                    <button class="btn-gold-action px-10 py-4 rounded-full text-[10px] uppercase tracking-widest">View Master Catalog</button>
+                    <button class="border border-gold text-gold px-10 py-4 rounded-full text-[10px] uppercase tracking-widest hover:bg-gold hover:text-white transition">Virtual Showroom</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Stats -->
+    <section class="py-20 bg-white border-y border-gold/10">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+                <div data-aos="fade-up">
+                    <h2 class="text-4xl font-['Playfair_Display'] font-bold text-gold">5000+</h2>
+                    <p class="text-xs tracking-widest uppercase text-gray-400 mt-2">Global Retailers</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-4xl font-['Playfair_Display'] font-bold text-gold">45%</h2>
+                    <p class="text-xs tracking-widest uppercase text-gray-400 mt-2">Average Margin</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h2 class="text-4xl font-['Playfair_Display'] font-bold text-gold">24h</h2>
+                    <p class="text-xs tracking-widest uppercase text-gray-400 mt-2">Dispatch Promise</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h2 class="text-4xl font-['Playfair_Display'] font-bold text-gold">100%</h2>
+                    <p class="text-xs tracking-widest uppercase text-gray-400 mt-2">Fabric Purity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now -->
+    <section id="trending" class="py-32 bg-[#faf9f6]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h3 class="font-['Playfair_Display'] text-5xl font-bold">🔥 Season <span class="heading-gold">Bestsellers</span></h3>
+                    <p class="text-gray-400 text-xs tracking-[4px] uppercase mt-2">High Demand - Factory Verified</p>
+                </div>
+                <a href="#" class="text-xs font-bold border-b border-gold pb-1 tracking-widest uppercase text-gold">View All</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Product 1 -->
+                <div class="luxury-card group" data-aos="fade-up">
+                    <div class="relative overflow-hidden h-[450px]">
+                        <img src="https://wallpaperbat.com/img/6566740-saree-picture-hd-download.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-6 left-6 premium-badge px-4 py-2 rounded-full">🔥 Trending</span>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="font-serif text-2xl mb-2">Heritage Crimson Lehenga</h4>
+                        <p class="text-gold font-bold text-lg mb-6">Wholesale: ₹18,500 <span class="text-gray-300 line-through text-xs ml-2">MRP: ₹45,000</span></p>
+                        <button class="w-full py-4 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="luxury-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden h-[450px]">
+                        <img src="https://wallpaperbat.com/img/6566741-saree-picture.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-6 left-6 premium-badge px-4 py-2 rounded-full">⭐ Bestseller</span>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="font-serif text-2xl mb-2">Banarasi Silk Heritage</h4>
+                        <p class="text-gold font-bold text-lg mb-6">Wholesale: ₹5,500 <span class="text-gray-300 line-through text-xs ml-2">MRP: ₹12,500</span></p>
+                        <button class="w-full py-4 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="luxury-card group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden h-[450px]">
+                        <img src="https://wallpaperbat.com/img/6566749-yellow-saree-hd-image.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <span class="absolute top-6 left-6 premium-badge px-4 py-2 rounded-full">✨ New Arrival</span>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="font-serif text-2xl mb-2">Yellow Zardosi Edit</h4>
+                        <p class="text-gold font-bold text-lg mb-6">Wholesale: ₹9,200 <span class="text-gray-300 line-through text-xs ml-2">MRP: ₹22,000</span></p>
+                        <button class="w-full py-4 border border-gold text-gold text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Showcase Section -->
+    <section class="py-32 bg-white px-8">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+            <div class="lg:w-1/2" data-aos="fade-right">
+                <h3 class="font-['Playfair_Display'] text-5xl font-bold mb-8">Thakur Ji's <br> <span class="heading-gold">Fabric Excellence</span></h3>
+                <p class="text-gray-500 mb-10 leading-loose">Humara har dhaga aur har sitara quality check se guzarta hai. Hum sirf kapda nahi, boutique owners ke liye bharosa manufacturing karte hain. 40+ years of legacy in wedding textiles.</p>
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="relative h-64 luxury-card overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1756483571456-6fa86cb1ae53?w=600&auto=format&fit=crop" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 premium-badge px-3 py-1.5 rounded-full">🎉 Festival Special</span>
+                    </div>
+                    <div class="relative h-64 luxury-card overflow-hidden mt-12">
+                        <img src="https://wallpaperbat.com/img/6566767-woman-wearing-saree-photo-download.jpg" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 premium-badge px-3 py-1.5 rounded-full">💎 Luxury Elite</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 space-y-8" data-aos="fade-left">
+                <div class="p-10 border-l-4 border-gold bg-[#faf9f6] rounded-r-3xl">
+                    <h5 class="font-bold tracking-widest text-xs uppercase mb-2">Factory Direct Rates</h5>
+                    <p class="text-sm text-gray-500">Skip the middlemen. Get up to 40% better pricing compared to regional wholesalers.</p>
+                </div>
+                <div class="p-10 border-l-4 border-gold bg-[#faf9f6] rounded-r-3xl">
+                    <h5 class="font-bold tracking-widest text-xs uppercase mb-2">Premium Packaging</h5>
+                    <p class="text-sm text-gray-500">Every product comes with international-grade packaging, ready to display in your showroom.</p>
+                </div>
+                <div class="p-10 border-l-4 border-gold bg-[#faf9f6] rounded-r-3xl">
+                    <h5 class="font-bold tracking-widest text-xs uppercase mb-2">Global Shipping</h5>
+                    <p class="text-sm text-gray-500">Verified logistics partners for secure delivery across USA, UK, UAE, and Pan India.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Gallery Section -->
+    <section id="gallery" class="py-32 bg-[#faf9f6]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-20">
+                <h3 class="font-['Playfair_Display'] text-5xl font-bold italic heading-gold">Thakur Ji Gallery</h3>
+                <p class="text-gray-400 text-xs tracking-widest uppercase mt-4">Verified Product Portfolio</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="luxury-card h-80 group" data-aos="zoom-in">
+                    <img src="https://wallpaperbat.com/img/6566762-women-model-hd-wallpaper.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Bridal Edition</p>
+                    </div>
+                </div>
+                <div class="luxury-card h-80 group" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://wallpaperbat.com/img/6566747-silk-saree-wallpaper.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Silk Heritage</p>
+                    </div>
+                </div>
+                <div class="luxury-card h-80 group" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://wallpaperbat.com/img/6566744-saree-wallpaper.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Designer Drape</p>
+                    </div>
+                </div>
+                <div class="luxury-card h-80 group" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://wallpaperbat.com/img/6566766-kangana-ranaut-in-desi-saree-wallpaper.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Celebrity Style</p>
+                    </div>
+                </div>
+                <div class="luxury-card h-80 group" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://wallpaperbat.com/img/6566808-ethnic-wear-shriya-saran-traditional.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Ethnic Charm</p>
+                    </div>
+                </div>
+                <div class="luxury-card h-80 group" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://wallpaperbat.com/img/6566770-indian-women-saree-wallpaper.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <p class="text-white text-xs tracking-widest font-bold uppercase">Classic Saree</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Programs -->
+    <section id="partnership" class="py-32 bg-white px-8">
+        <div class="max-w-7xl mx-auto text-center mb-24">
+            <h3 class="font-['Playfair_Display'] text-5xl font-bold">Wholesale <span class="heading-gold">Programs</span></h3>
+            <p class="text-gray-400 text-xs tracking-[5px] uppercase mt-4">Scalable Growth for Your Business</p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-12">
+            <div class="luxury-card p-12 hover:bg-black group transition duration-700" data-aos="fade-up">
+                <span class="text-gold text-[10px] tracking-widest font-bold uppercase">Silver Tier</span>
+                <h4 class="font-serif text-3xl group-hover:text-white mt-4 mb-6 transition">Startup Partner</h4>
+                <p class="text-gray-400 text-sm leading-loose mb-10">Best for small boutiques or home studios looking for premium stock.</p>
+                <ul class="text-gray-500 group-hover:text-gray-300 text-sm space-y-4 mb-10">
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Min Order ₹50,000</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Catalog Access</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Standard Shipping</li>
+                </ul>
+                <button class="w-full py-5 border border-black group-hover:border-gold group-hover:text-white rounded-full text-[10px] font-bold uppercase tracking-widest transition">Apply Now</button>
+            </div>
+            <div class="luxury-card p-12 bg-black text-white relative scale-105 shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute top-0 right-10 bg-gold text-black px-4 py-1 text-[9px] font-bold tracking-widest rounded-b-lg">RECOMMENDED</div>
+                <span class="text-gold text-[10px] tracking-widest font-bold uppercase">Gold Tier</span>
+                <h4 class="font-serif text-3xl mt-4 mb-6 italic">Showroom Pro</h4>
+                <p class="text-gray-400 text-sm leading-loose mb-10">Designed for established retailers who need fast-moving inventory.</p>
+                <ul class="text-gray-300 text-sm space-y-4 mb-10">
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Min Order ₹2,50,000</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Pro Marketing Media Kit</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Priority New Launches</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Dedicated Account Manager</li>
+                </ul>
+                <button class="w-full py-5 bg-gold text-black rounded-full text-[10px] font-bold uppercase tracking-widest transition">Join Now</button>
+            </div>
+            <div class="luxury-card p-12 hover:bg-black group transition duration-700" data-aos="fade-up" data-aos-delay="400">
+                <span class="text-gold text-[10px] tracking-widest font-bold uppercase">Platinum Tier</span>
+                <h4 class="font-serif text-3xl group-hover:text-white mt-4 mb-6 transition">Global Empire</h4>
+                <p class="text-gray-400 text-sm leading-loose mb-10">Custom manufacturing for international export houses and distributors.</p>
+                <ul class="text-gray-500 group-hover:text-gray-300 text-sm space-y-4 mb-10">
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Min Order ₹15,00,000+</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Private Label Rights</li>
+                    <li><i class="fa-solid fa-check text-gold mr-3"></i> Global Logistics Priority</li>
+                </ul>
+                <button class="w-full py-5 border border-black group-hover:border-gold group-hover:text-white rounded-full text-[10px] font-bold uppercase tracking-widest transition">Contact Board</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global CTA - Lightened Box with Border -->
+    <section class="py-32 px-8 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto luxury-card bg-gradient-to-br from-white via-yellow-50 to-white p-12 lg:p-32 text-center text-black relative border-2 border-gold/40 shadow-2xl">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-gold/10 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-yellow-100/30 rounded-full blur-[100px]"></div>
+            <h2 class="font-['Playfair_Display'] text-6xl mb-10 italic heading-gold">Thakur Ji Collection</h2>
+            <p class="text-gray-500 text-sm font-light mb-4">श्री गणेशाय नमः 🙏</p>
+            <p class="text-gray-600 text-lg font-light mb-16 max-w-2xl mx-auto leading-loose">Apne business ko India ki sabse reliable manufacturing unit se jodein. Limited slots available for the upcoming season.</p>
+            <div class="flex flex-wrap justify-center gap-8">
+                <a href="https://wa.me/919876543210" class="bg-[#25D366] text-white px-14 py-6 rounded-full font-bold flex items-center gap-4 hover:scale-105 transition shadow-2xl">
+                    <i class="fab fa-whatsapp text-2xl"></i> WHATSAPP B2B DESK
+                </a>
+                <a href="tel:+919876543210" class="bg-black text-white px-14 py-6 rounded-full font-bold flex items-center gap-4 hover:bg-gold hover:text-black transition shadow-2xl uppercase text-[11px] tracking-widest">
+                    <i class="fa-solid fa-phone"></i> Call Director
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Light Color with Border -->
+    <footer class="bg-gradient-to-br from-white via-yellow-50/30 to-white text-gray-700 pt-32 pb-16 px-8 border-t-2 border-gold/30 shadow-inner">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 mb-24">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-gold to-yellow-600 rounded-xl flex items-center justify-center text-black font-bold text-2xl">श्री</div>
+                    <h2 class="font-['Playfair_Display'] text-3xl font-bold tracking-wide">THAKUR JI <span class="text-gold">COLLECTION</span></h2>
+                </div>
+                <p class="text-gray-500 text-[11px] leading-loose max-w-sm font-semibold uppercase tracking-[2px]">Premier manufacturing house for high-couture wedding wear. Serving global boutiques from our studio in Jaipur, Rajasthan. 40+ years of trust.</p>
+                <div class="flex gap-8 mt-10">
+                    <i class="fab fa-instagram text-2xl text-gray-500 hover:text-gold transition cursor-pointer"></i>
+                    <i class="fab fa-linkedin text-2xl text-gray-500 hover:text-gold transition cursor-pointer"></i>
+                    <i class="fab fa-facebook text-2xl text-gray-500 hover:text-gold transition cursor-pointer"></i>
+                    <i class="fab fa-youtube text-2xl text-gray-500 hover:text-gold transition cursor-pointer"></i>
+                </div>
+            </div>
+            <div>
+                <h6 class="text-gold text-[10px] tracking-[5px] uppercase font-bold mb-8">Manufacturing HQ</h6>
+                <p class="text-gray-500 text-[11px] leading-loose font-semibold tracking-widest uppercase">
+                    C-45, INDUSTRIAL AREA,<br>
+                    JAIPUR, RAJASTHAN,<br>
+                    INDIA - 302006
+                </p>
+                <p class="text-gray-400 text-[9px] mt-6">📞 +91 98765 43210</p>
+                <p class="text-gray-400 text-[9px]">✉️ thakurji@collection.com</p>
+            </div>
+            <div>
+                <h6 class="text-gold text-[10px] tracking-[5px] uppercase font-bold mb-8">Partnership</h6>
+                <ul class="text-gray-500 text-[11px] space-y-5 tracking-widest font-semibold uppercase">
+                    <li class="hover:text-gold transition cursor-pointer">Privacy Policy</li>
+                    <li class="hover:text-gold transition cursor-pointer">B2B Compliance</li>
+                    <li class="hover:text-gold transition cursor-pointer">Export Map 2025</li>
+                    <li class="hover:text-gold transition cursor-pointer">Become Distributor</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center pt-10 border-t-2 border-gold/20">
+            <p class="text-[9px] tracking-[8px] uppercase font-bold text-gray-400">© 2026 THAKUR JI COLLECTION | MANUFACTURING HUB | GLOBAL EXPORTS</p>
+            <p class="text-[8px] tracking-widest text-gold/50 mt-4">भगवान श्रीकृष्ण अर्पणमस्तु 🙏</p>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1500, once: true });
+        
+        window.onscroll = function() {
+            const nav = document.querySelector('nav');
+            if (window.pageYOffset > 100) {
+                nav.style.padding = "12px 32px";
+                nav.style.backgroundColor = "rgba(255,255,255,0.98)";
+            } else {
+                nav.style.padding = "20px 32px";
+                nav.style.backgroundColor = "rgba(255,255,255,0.95)";
+            }
+        };
+    </script>
+</body>
+</html>
